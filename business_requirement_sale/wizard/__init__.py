@@ -1,4 +1,3 @@
-# Copyright 2019 Tecnativa Victor M.M. Torres>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from . import convert_requirement_sale
+from . import business_requirement_create_sale
