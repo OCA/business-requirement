@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* business_requirement_sale
+# 	* business_requirement_sale
 #
 msgid ""
 msgstr ""
@@ -10,10 +10,17 @@ msgstr ""
 "PO-Revision-Date: 2019-07-12 11:25+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: business_requirement_sale
+#: code:addons/business_requirement_sale/wizard/business_requirement_create_sale.py:158
+#, python-format
+msgid "At least one deliverable must be selected to create the quotation"
+msgstr ""
 
 #. module: business_requirement_sale
 #: model:ir.model,name:business_requirement_sale.model_business_requirement
@@ -74,9 +81,25 @@ msgid "Deliverables"
 msgstr "Entregables"
 
 #. module: business_requirement_sale
+#: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_section_ids
+#, fuzzy
+msgid "Deliverables Sections"
+msgstr "Entregables"
+
+#. module: business_requirement_sale
 #: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
+
+#. module: business_requirement_sale
+#: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_applicable_section_ids
+msgid "Existing Sections"
+msgstr ""
+
+#. module: business_requirement_sale
+#: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_has_undefined_section
+msgid "Has Undefined Section"
+msgstr ""
 
 #. module: business_requirement_sale
 #: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_id
@@ -99,10 +122,10 @@ msgid "Last Updated on"
 msgstr "Última actualización en"
 
 #. module: business_requirement_sale
-#: code:addons/business_requirement_sale/wizard/business_requirement_create_sale.py:97
+#: code:addons/business_requirement_sale/wizard/business_requirement_create_sale.py:61
 #, python-format
-msgid "Quotation %s created "
-msgstr "Presupuesto %s creado "
+msgid "No deliverables found for this business requirement."
+msgstr ""
 
 #. module: business_requirement_sale
 #: selection:business.requirement.create.sale,totaled_method:0
@@ -113,6 +136,12 @@ msgstr "Cantidad y precio unitario tal cual están"
 #: model:ir.model,name:business_requirement_sale.model_sale_order
 msgid "Quotation"
 msgstr "Presupuesto"
+
+#. module: business_requirement_sale
+#: code:addons/business_requirement_sale/wizard/business_requirement_create_sale.py:142
+#, python-format
+msgid "Quotation %s created "
+msgstr "Presupuesto %s creado "
 
 #. module: business_requirement_sale
 #: model:ir.ui.view,arch_db:business_requirement_sale.view_business_requirement_form
@@ -140,12 +169,17 @@ msgid "Sales Orders Count"
 msgstr "Nº de pedidos de venta"
 
 #. module: business_requirement_sale
+#: model:ir.ui.view,arch_db:business_requirement_sale.view_form_business_requirement_create_sale
+msgid "Sections"
+msgstr ""
+
+#. module: business_requirement_sale
 #: selection:business.requirement.create.sale,totaled_method:0
 msgid "Subtotal as price unit and qty = 1"
 msgstr "Subtotal como precio unitario y cantidad = 1"
 
 #. module: business_requirement_sale
-#: code:addons/business_requirement_sale/wizard/business_requirement_create_sale.py:104
+#: code:addons/business_requirement_sale/wizard/business_requirement_create_sale.py:149
 #, python-format
 msgid "This quotation has been created from:"
 msgstr "Este presupuesto se ha creado desde:"
@@ -154,6 +188,11 @@ msgstr "Este presupuesto se ha creado desde:"
 #: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_totaled_method
 msgid "Totaled Method"
 msgstr "Método de totalización"
+
+#. module: business_requirement_sale
+#: model:ir.model.fields,field_description:business_requirement_sale.field_business_requirement_create_sale_undefined_section
+msgid "Undefined Section"
+msgstr ""
 
 #. module: business_requirement_sale
 #: model:ir.model,name:business_requirement_sale.model_business_requirement_create_sale
