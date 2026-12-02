@@ -18,7 +18,11 @@ business-requirement
 
 [//]: # (addons)
 
-This part will be replaced when running the oca-gen-addons-table script from OCA/maintainer-tools.
+Available addons
+----------------
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[business_requirement](business_requirement/) | 19.0.1.0.0 |  | Manage the Business Requirements (stories, scenarios, gaps and test cases) for your customers
 
 [//]: # (end addons)
 

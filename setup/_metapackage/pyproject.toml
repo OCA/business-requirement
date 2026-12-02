@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-business-requirement"
+version = "19.0.20261202.0"
+dependencies = [
+    "odoo-addon-business_requirement==19.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 19.0",
+]
