@@ -1,8 +1,9 @@
 [project]
 name = "odoo-addons-oca-business-requirement"
-version = "19.0.20261205.0"
+version = "19.0.20261208.0"
 dependencies = [
     "odoo-addon-business_requirement==19.0.*",
+    "odoo-addon-business_requirement_crm==19.0.*",
     "odoo-addon-business_requirement_rice==19.0.*",
 ]
 classifiers=[
