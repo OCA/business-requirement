@@ -155,6 +155,7 @@ msgstr "Contagem de Anexos"
 #: model:ir.ui.menu,name:business_requirement.menu_business_requirement
 #: model:ir.ui.menu,name:business_requirement.menu_business_requirement1
 #: model:ir.ui.menu,name:business_requirement.menu_business_root
+#: model:res.groups.privilege,name:business_requirement.res_groups_privilege_business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.view_business_requirement_category_form
 #: model_terms:ir.ui.view,arch_db:business_requirement.view_business_requirement_form
 #: model_terms:ir.ui.view,arch_db:business_requirement.view_business_requirement_graph
@@ -174,19 +175,9 @@ msgid "Business Requirement Document"
 msgstr "Documento de Requisito de Negócios"
 
 #. module: business_requirement
-#: model:res.groups,name:business_requirement.group_business_requirement_manager
-msgid "Business Requirement Manager"
-msgstr "Gerente de Requisitos de Negócios"
-
-#. module: business_requirement
 #: model:ir.actions.report,name:business_requirement.business_requirement_report
 msgid "Business Requirement Report"
 msgstr "Relatório de Requisitos de Negócios"
-
-#. module: business_requirement
-#: model:res.groups,name:business_requirement.group_business_requirement_user
-msgid "Business Requirement User"
-msgstr "Usuário de Requisitos de Negócios"
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_my_br
@@ -336,11 +327,6 @@ msgid "Gap:"
 msgstr "Brecha:"
 
 #. module: business_requirement
-#: model_terms:ir.ui.view,arch_db:business_requirement.view_business_requirement_search
-msgid "Group by"
-msgstr "Agrupado por"
-
-#. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__has_message
 msgid "Has Message"
 msgstr "Tem Mensagem"
@@ -422,6 +408,11 @@ msgstr "Registros"
 #: model:ir.model.fields.selection,name:business_requirement.selection__business_requirement__priority__0
 msgid "Low"
 msgstr "Baixo"
+
+#. module: business_requirement
+#: model:res.groups,name:business_requirement.group_business_requirement_manager
+msgid "Manager"
+msgstr ""
 
 #. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__message_has_error
@@ -544,11 +535,6 @@ msgstr "Prioridade"
 #: model:ir.ui.menu,name:business_requirement.menu_product_template_action
 msgid "Products"
 msgstr "Produtos"
-
-#. module: business_requirement
-#: model:ir.model.fields,field_description:business_requirement.field_business_requirement__rating_ids
-msgid "Ratings"
-msgstr ""
 
 #. module: business_requirement
 #: model:ir.model.fields.selection,name:business_requirement.selection__business_requirement__kanban_state__done
@@ -697,6 +683,11 @@ msgid "Unread Messages"
 msgstr "Mensagens Não Lidas"
 
 #. module: business_requirement
+#: model:res.groups,name:business_requirement.group_business_requirement_user
+msgid "User"
+msgstr ""
+
+#. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__website_message_ids
 msgid "Website Messages"
 msgstr "Mensagens do Website"
@@ -732,6 +723,15 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_success
 msgid "close"
 msgstr "fechado"
+
+#~ msgid "Business Requirement Manager"
+#~ msgstr "Gerente de Requisitos de Negócios"
+
+#~ msgid "Business Requirement User"
+#~ msgstr "Usuário de Requisitos de Negócios"
+
+#~ msgid "Group by"
+#~ msgstr "Agrupado por"
 
 #~ msgid "<small class=\"text-right\">Status:</small>"
 #~ msgstr "<small class=\"text-right\">Situação:</small>"
