@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="act_view_sub_br_all" model="ir.actions.act_window">
         <field name="name">Business Requirement</field>
@@ -9,7 +9,7 @@
         <field name="name">business.requirement.form</field>
         <field name="model">business.requirement</field>
         <field name="type">form</field>
-        <field name="priority">20</field>
+        <field name="priority" eval="20" />
         <field name="arch" type="xml">
             <form string="Business Requirement">
                 <header>
@@ -177,7 +177,7 @@
             </list>
         </field>
     </record>
-    <record model="ir.ui.view" id="view_business_requirement_kanban_project">
+    <record id="view_business_requirement_kanban_project" model="ir.ui.view">
         <field name="name">business.requirement.kanban</field>
         <field name="model">business.requirement</field>
         <field name="arch" type="xml">
@@ -259,7 +259,7 @@
         <field name="name">business.requirement.category.form</field>
         <field name="model">business.requirement.category</field>
         <field name="type">form</field>
-        <field name="priority">20</field>
+        <field name="priority" eval="20" />
         <field name="arch" type="xml">
             <form string="Business Requirement">
                 <sheet>
@@ -275,7 +275,7 @@
         <field name="name">business.requirement.category.list</field>
         <field name="model">business.requirement.category</field>
         <field name="type">list</field>
-        <field name="priority">20</field>
+        <field name="priority" eval="20" />
         <field name="arch" type="xml">
             <list>
                 <field name="name" />
@@ -302,7 +302,7 @@
             </p>
         </field>
     </record>
-    <record model="ir.ui.view" id="view_business_requirement_graph">
+    <record id="view_business_requirement_graph" model="ir.ui.view">
         <field name="name">Business requirement</field>
         <field name="model">business.requirement</field>
         <field name="arch" type="xml">
@@ -311,22 +311,22 @@
             </graph>
         </field>
     </record>
-    <record model="ir.ui.view" id="view_business_requirement_pivot">
+    <record id="view_business_requirement_pivot" model="ir.ui.view">
         <field name="name">Business requirement</field>
         <field name="model">business.requirement</field>
         <field name="arch" type="xml">
             <pivot string="Business Requirement" />
         </field>
     </record>
-    <record model="ir.actions.act_window" id="action_business_requirement_tree">
+    <record id="action_business_requirement_tree" model="ir.actions.act_window">
         <field name="name">Business Requirement</field>
         <field name="res_model">business.requirement</field>
         <field name="view_mode">list,kanban,form,graph,pivot</field>
         <field name="context">{}</field>
     </record>
     <record
-        model="ir.actions.act_window"
         id="action_business_requirement_category_tree"
+        model="ir.actions.act_window"
     >
         <field name="name">Categories</field>
         <field name="res_model">business.requirement.category</field>
@@ -370,8 +370,8 @@
         sequence="10"
     />
     <menuitem
-        action="product.product_template_action"
         id="menu_product_template_action"
+        action="product.product_template_action"
         parent="menu_business_configuration"
         sequence="11"
     />

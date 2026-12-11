@@ -15,7 +15,7 @@ class BusinessRequirementTestBase(common.TransactionCase):
 class BusinessRequirementTest(BusinessRequirementTestBase):
     def test_message_post(self):
         self.message = self.br.with_context(
-            **{"default_model": "business.requirement", "default_res_id": self.br.id}
+            default_model="business.requirement", default_res_id=self.br.id
         ).message_post(
             body="Test Body",
             message_type="notification",
@@ -35,7 +35,7 @@ class BusinessRequirementTest(BusinessRequirementTestBase):
         name = self.env["ir.sequence"].next_by_code("business.requirement")
         br_vals = {"name": "/", "description": "test"}
         len_seq = name[2:]
-        seq = "BR" + str(int(len_seq) + 1).zfill(int(len(len_seq)))
+        seq = "BR" + str(int(len_seq) + 1).zfill(len(len_seq))
         res = self.BR.create(br_vals)
         self.assertEqual(seq, res.name)
 

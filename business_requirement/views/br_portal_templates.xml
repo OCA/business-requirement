@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <template
         id="portal_my_home_menu_br"
@@ -85,7 +86,7 @@
         <t t-set="br" t-value="business_requirement" />
         <t t-call="portal.portal_layout">
             <div class="card">
-                <div class="card-header bg-100" id="card_header">
+                <div id="card_header" class="card-header bg-100">
                     <div class="row g-0">
                         <div class="col-md">
                             <h5 class="mb-1 mb-md-0">
@@ -116,10 +117,10 @@
                         </div>
                     </div>
                     <div
-                        class="row mb-4"
                         t-if="br.responsible_user_id or br.partner_id"
+                        class="row mb-4"
                     >
-                        <div class="col-12 col-md-6 pb-2" t-if="br.responsible_user_id">
+                        <div t-if="br.responsible_user_id" class="col-12 col-md-6 pb-2">
                             <strong>Assigned to</strong>
                             <t t-call="portal.portal_my_contact">
                                 <t
@@ -136,7 +137,7 @@
                                 />
                             </t>
                         </div>
-                        <div class="col-12 col-md-6 pb-2" t-if="br.partner_id">
+                        <div t-if="br.partner_id" class="col-12 col-md-6 pb-2">
                             <strong>Requested by</strong>
                             <t t-call="portal.portal_my_contact">
                                 <t
@@ -151,7 +152,7 @@
                             </t>
                         </div>
                     </div>
-                    <div class="row" t-if="br.description">
+                    <div t-if="br.description" class="row">
                         <div
                             t-if="br.business_requirement"
                             t-attf-class="col-12 mb-4 mb-md-0"
