@@ -30,7 +30,7 @@
                             class="oe_stat_button"
                             name="portal_publish_button"
                             type="object"
-                            icon="fa-globe"
+                            icon="public"
                         >
                             <span
                                 class="o_stat_text"

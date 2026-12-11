@@ -7,11 +7,11 @@ from odoo.exceptions import ValidationError
 
 
 class BusinessRequirement(models.Model):
-    _inherit = ["mail.thread", "mail.activity.mixin", "portal.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "portal.mixin"]  # noqa: RUF012
     _name = "business.requirement"
     _description = "Business Requirement"
     _order = "name desc"
-    _rec_names_search = ["name", "description"]
+    _rec_names_search = ["name", "description"]  # noqa: RUF012
 
     sequence = fields.Char(readonly=True, copy=False, index=True)
     name = fields.Char(copy=False)
@@ -145,14 +145,16 @@ class BusinessRequirement(models.Model):
                             "draft/confirmed /cancel/drop."
                         )
                     )
-            if vals["state"] in {"approved", "in_progress", "done"}:
-                if not user_manager:
-                    raise ValidationError(
-                        self.env._(
-                            "You can only move to the following stage: "
-                            "draft/confirmed/cancel/drop."
-                        )
+            if (
+                vals["state"] in {"approved", "in_progress", "done"}
+                and not user_manager
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "You can only move to the following stage: "
+                        "draft/confirmed/cancel/drop."
                     )
+                )
         return super().write(vals)
 
     @api.depends("name", "description")
@@ -178,7 +180,7 @@ class BusinessRequirement(models.Model):
         return (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param(
+            .get_str(
                 "business_requirement.br_portal_confirmation_options", default="none"
             )
         )

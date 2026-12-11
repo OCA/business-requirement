@@ -14,17 +14,10 @@ from odoo.addons.portal.controllers.portal import (
 
 
 class CustomerPortal(CustomerPortal):
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
-        if "business_requirement_count" in counters:
-            br_model = request.env["business.requirement"]
-            br_count = (
-                br_model.search_count(self._prepare_br_base_domain())
-                if br_model.has_access("read")
-                else 0
-            )
-            values["business_requirement_count"] = br_count
-        return values
+    def _prepare_portal_counter_values(self, counter):
+        if counter == "business_requirement_count":
+            return "business.requirement", self._prepare_br_base_domain(), "read"
+        return super()._prepare_portal_counter_values(counter)
 
     def _prepare_br_base_domain(self):
         user = request.env.user

@@ -5,14 +5,15 @@
     "category": "Business Requirements Management",
     "summary": "Manage the Business Requirements (stories, scenarios, gaps\
         and test cases) for your customers",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "website": "https://github.com/OCA/business-requirement",
     "author": "Elico Corp, Tecnativa, Odoo Community Association (OCA)",
     "depends": ["product", "portal"],
     "data": [
         "data/business_data.xml",
+        "data/portal_entry_data.xml",
         "security/security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/business_view.xml",
         "views/br_report.xml",
         "views/br_portal_templates.xml",

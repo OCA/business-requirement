@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+rule_business_requirement,Business Requirement multi-company,business.requirement,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_business_requirement_user,business.requirement.user,business.requirement,group_business_requirement_user,crud,
+access_business_requirement_manager,business.requirement.manager,business.requirement,group_business_requirement_manager,crud,
+access_business_requirement_category_user,business.requirement.category.user,business.requirement.category,group_business_requirement_user,crud,
+access_business_requirement_category_manager,business.requirement.category.manager,business.requirement.category,group_business_requirement_manager,crud,
+br_rule_portal,BR: portal users: portal and following,business.requirement,base.group_portal,r,"[('portal_published', '=', True), ('message_partner_ids', 'child_of', [user.commercial_partner_id.id])]"
