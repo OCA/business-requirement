@@ -116,7 +116,13 @@ class BusinessRequirement(models.Model):
                 vals["name"] = self.env["ir.sequence"].next_by_code(
                     "business.requirement"
                 )
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        default_owner = self.env.context.get("default_user_id")
+        for br, vals in zip(records, vals_list, strict=True):
+            br._notify_new_reviewers(
+                owner_notified=bool(vals.get("user_id", default_owner))
+            )
+        return records
 
     def write(self, vals):
         if vals.get("state"):
@@ -154,7 +160,15 @@ class BusinessRequirement(models.Model):
                             "draft/confirmed/cancel/drop."
                         )
                     )
-        return super().write(vals)
+        old_reviewers = {}
+        if "reviewer_ids" in vals:
+            old_reviewers = {br.id: br.reviewer_ids for br in self}
+        res = super().write(vals)
+        if old_reviewers:
+            self._notify_new_reviewers(
+                old_reviewers, owner_notified=bool(vals.get("user_id"))
+            )
+        return res
 
     @api.depends("name", "description")
     def _compute_display_name(self):
@@ -194,6 +208,82 @@ class BusinessRequirement(models.Model):
     def portal_publish_button(self):
         self.ensure_one()
         return self.write({"portal_published": not self.portal_published})
+
+    def _message_auto_subscribe_followers(self, updated_values, default_subtype_ids):
+        """Subscribe the reviewers, as mail.thread does for the owner. Like
+        project.task with user_ids, they are notified apart, from create and
+        write, which know the reviewers there were before."""
+        res = super()._message_auto_subscribe_followers(
+            updated_values, default_subtype_ids
+        )
+        if updated_values.get("reviewer_ids"):
+            reviewer_ids = self._fields["reviewer_ids"].convert_to_cache(
+                updated_values["reviewer_ids"], self.browse(), validate=False
+            )
+            # Leave out users created by the command itself (NewId)
+            reviewers = self.env["res.users"].browse(
+                [rid for rid in reviewer_ids if isinstance(rid, int)]
+            )
+            res += [
+                (partner.id, default_subtype_ids, False)
+                for partner in reviewers.sudo().partner_id
+            ]
+        return res
+
+    def _notify_new_reviewers(self, old_reviewers=None, owner_notified=False):
+        """Notify the reviewers added to each requirement, as mail.thread does
+        for the owner (user_id). Nobody is notified of adding themselves.
+
+        :param old_reviewers: dict {requirement id: res.users} holding the
+            reviewers before the change; none when the requirement is created
+        :param owner_notified: whether the operation set the owner, who then
+            got the standard "You have been assigned" notification and does
+            not need a second one as a reviewer
+        """
+        if self.env.context.get("tracking_disable"):
+            return
+        old_reviewers = old_reviewers or {}
+        no_user = self.env["res.users"]
+        for br in self:
+            new_reviewers = br.reviewer_ids - old_reviewers.get(br.id, no_user)
+            new_reviewers -= self.env.user
+            if owner_notified:
+                new_reviewers -= br.user_id
+            br._notify_reviewer_assigned(new_reviewers)
+
+    def _notify_reviewer_assigned(self, reviewers):
+        """Send each reviewer, in their own language, the notification that
+        they have been added as a reviewer of this requirement."""
+        self.ensure_one()
+        # Same conditions as mail.thread for the owner's notification
+        if (
+            not reviewers
+            or self.env.context.get("mail_auto_subscribe_no_notify")
+            or not self.env.registry.ready
+        ):
+            return
+        for reviewer in reviewers:
+            br = self.with_context(lang=reviewer.lang)
+            model_description = br.env["ir.model"]._get(br._name).display_name
+            body = br.env["ir.qweb"]._render(
+                "business_requirement.message_reviewer_assigned",
+                {
+                    "object": br,
+                    "reviewer_name": reviewer.name,
+                    "model_description": model_description,
+                },
+                minimal_qcontext=True,
+            )
+            br.message_notify(
+                subject=br.env._(
+                    "You have been added as a reviewer of %s", br.display_name
+                ),
+                body=body,
+                partner_ids=reviewer.partner_id.ids,
+                record_name=br.display_name,
+                email_layout_xmlid="mail.mail_notification_layout",
+                model_description=model_description,
+            )
 
 
 class BusinessRequirementCategory(models.Model):
