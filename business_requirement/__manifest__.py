@@ -11,6 +11,7 @@
     "depends": ["product", "portal"],
     "data": [
         "data/business_data.xml",
+        "data/mail_templates.xml",
         "security/security.xml",
         "security/ir.model.access.csv",
         "views/business_view.xml",
