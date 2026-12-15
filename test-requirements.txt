@@ -1,0 +1,1 @@
+odoo-addon-business_requirement_deliverable @ git+https://github.com/OCA/business-requirement.git@refs/pull/412/head#subdirectory=business_requirement_deliverable
