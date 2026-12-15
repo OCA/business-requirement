@@ -21,7 +21,6 @@ class BusinessRequirementCreateSale(models.TransientModel):
     )
     business_requirement_id = fields.Many2one(
         comodel_name="business.requirement",
-        string="Business Requirement",
         required=True,
     )
     applicable_section_ids = fields.Many2many(
@@ -138,7 +137,9 @@ class BusinessRequirementCreateSale(models.TransientModel):
         vals = self._prepare_sale_order_vals()
         previous_section = False
         sequence = 0
-        for deliverable in self.deliverable_ids.sorted("section_id"):
+        # Deliverables without section first, as an order line belongs to the
+        # section line above it
+        for deliverable in self.deliverable_ids.sorted("section_id NULLS FIRST"):
             if deliverable.section_id != previous_section:
                 if deliverable.section_id:
                     sequence += 1
