@@ -52,3 +52,5 @@ class BusinessRequirementDeliverablePortal(odoo.tests.HttpCase):
         page = self.url_open("/my/brd")
         self.assertIn(f"/my/brd/{self.brd.id}?", page.text)
         self.assertIn(f"/my/brd/{other.id}?", page.text)
+        # The search options are plain text, the portal escapes their labels
+        self.assertIn("Search in Content", page.text)

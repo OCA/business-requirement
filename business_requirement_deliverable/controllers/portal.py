@@ -68,9 +68,7 @@ class CustomerPortal(CustomerPortal):
         searchbar_inputs = {
             "content": {
                 "input": "content",
-                "label": request.env._(
-                    'Search <span class="nolabel"> (in Content)</span>'
-                ),
+                "label": request.env._("Search in Content"),
             },
             "message": {
                 "input": "message",
