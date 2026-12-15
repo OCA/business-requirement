@@ -178,8 +178,7 @@ class BusinessRequirementCreateSale(models.TransientModel):
         if not self.deliverable_ids:
             raise exceptions.UserError(
                 self.env._(
-                    "At least one deliverable must be selected to create the "
-                    "quotation"
+                    "At least one deliverable must be selected to create the quotation"
                 )
             )
         order = self._create_sale_order()
