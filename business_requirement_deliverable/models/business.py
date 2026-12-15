@@ -147,6 +147,11 @@ class BusinessRequirement(models.Model):
         comodel_name="res.currency",
         compute="_compute_currency_id",
     )
+    company_currency_id = fields.Many2one(
+        comodel_name="res.currency",
+        related="company_id.currency_id",
+        string="Company Currency",
+    )
     dl_total_revenue = fields.Float(
         string="DL Total Revenue", digits="Account", compute="_compute_dl_total_revenue"
     )
@@ -228,24 +233,26 @@ class BusinessRequirement(models.Model):
                 )
 
     @api.depends(
-        "deliverable_lines", "deliverable_lines.price_total", "company_id.currency_id"
+        "deliverable_lines.price_total",
+        "pricelist_id.currency_id",
+        "company_id.currency_id",
+        "confirmation_date",
     )
     def _compute_deliverable_total(self):
+        """Total of the deliverables, in the currency of the company.
+
+        The deliverable prices are in the currency of the requirement
+        pricelist, or of the company when there is no pricelist.
+        """
         for br in self:
-            if br.deliverable_lines:
-                total_revenue_origin = sum(
-                    line.price_total for line in br.deliverable_lines
-                )
-                if br.partner_id.property_product_pricelist.currency_id:
-                    curr = br.partner_id.property_product_pricelist.currency_id
-                    br.total_revenue = curr._convert(
-                        total_revenue_origin,
-                        br.company_id.currency_id,
-                        br.company_id,
-                        br.confirmation_date or fields.Datetime.today(),
-                    )
-                else:
-                    br.total_revenue = total_revenue_origin
+            company_currency = br.company_id.currency_id
+            lines_currency = br.pricelist_id.currency_id or company_currency
+            br.total_revenue = lines_currency._convert(
+                sum(br.deliverable_lines.mapped("price_total")),
+                company_currency,
+                br.company_id,
+                br.confirmation_date or fields.Datetime.today(),
+            )
 
     def get_portal_confirmation_action(self):
         return (

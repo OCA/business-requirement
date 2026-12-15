@@ -105,16 +105,16 @@
         <field name="arch" type="xml">
             <xpath expr='//list/field[@name="priority"]' position='after'>
                 <field
-                    name="currency_id"
+                    name="company_currency_id"
                     invisible="1"
                     groups="business_requirement_deliverable.group_business_requirement_estimation"
                 />
-                <!-- currency_id is required by the monetary widget on total_revenue -->
+                <!-- company_currency_id is required by the monetary widget on total_revenue -->
                 <field
                     name="total_revenue"
                     sum="Total revenue"
                     widget='monetary'
-                    options="{'currency_field': 'currency_id'}"
+                    options="{'currency_field': 'company_currency_id'}"
                     groups="business_requirement_deliverable.group_business_requirement_estimation"
                 />
             </xpath>
