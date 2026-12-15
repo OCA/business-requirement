@@ -242,10 +242,10 @@
                         </group>
                     </group>
                     <group name="user_case" string="User Case">
-                        <field name="user_case" nolabel="1" />
+                        <field name="user_case" nolabel="1" colspan="2" />
                     </group>
                     <group name="proposed_solution" string="Proposed Solution">
-                        <field name="proposed_solution" nolabel="1" />
+                        <field name="proposed_solution" nolabel="1" colspan="2" />
                     </group>
                 </sheet>
                 <chatter />
