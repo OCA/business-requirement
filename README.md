@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[business_requirement](business_requirement/) | 18.0.1.0.3 |  | Manage the Business Requirements (stories, scenarios, gaps and test cases) for your customers
+[business_requirement](business_requirement/) | 18.0.1.1.0 |  | Manage the Business Requirements (stories, scenarios, gaps and test cases) for your customers
 [business_requirement_crm](business_requirement_crm/) | 18.0.1.0.0 |  | Convert Leads to Business Requirement
 [business_requirement_deliverable](business_requirement_deliverable/) | 18.0.1.0.1 |  | Manage the Business Requirement Deliverables for your customers
 [business_requirement_deliverable_project](business_requirement_deliverable_project/) | 18.0.1.0.0 | <a href='https://github.com/oliverg09'><img src='https://github.com/oliverg09.png' width='32' height='32' style='border-radius:50%;' alt='oliverg09'/></a> | Create project tasks from the deliverables of approved requirements
