@@ -17,6 +17,13 @@ msgstr ""
 "X-Generator: Weblate 5.15.2\n"
 
 #. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
+msgid ""
+",\n"
+"            <br/><br/>"
+msgstr ""
+
+#. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_page
 msgid "<small>Status:</small>"
 msgstr "<small>Stato:</small>"
@@ -280,6 +287,11 @@ msgstr "Storico cliente"
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_my_br
 msgid "Date"
 msgstr "Data"
+
+#. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
+msgid "Dear"
+msgstr ""
 
 #. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__description
@@ -724,6 +736,17 @@ msgstr "Si può muovere solo allo stato seguente: bozza/annulla/rilascia."
 #: code:addons/business_requirement/models/business.py:0
 msgid "You can only move to the following stage: draft/confirmed/cancel/drop."
 msgstr "Si può muovere solo allo stato seguente: bozza/confermata/rilascia."
+
+#. module: business_requirement
+#. odoo-python
+#: code:addons/business_requirement/models/business.py:0
+msgid "You have been added as a reviewer of %s"
+msgstr ""
+
+#. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
+msgid "You have been added as a reviewer of the"
+msgstr ""
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_error

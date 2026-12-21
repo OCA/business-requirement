@@ -17,6 +17,13 @@ msgstr ""
 "X-Generator: Weblate 3.3\n"
 
 #. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
+msgid ""
+",\n"
+"            <br/><br/>"
+msgstr ""
+
+#. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_page
 msgid "<small>Status:</small>"
 msgstr ""
@@ -285,6 +292,11 @@ msgstr "Expression client"
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_my_br
 msgid "Date"
 msgstr "Date"
+
+#. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
+msgid "Dear"
+msgstr ""
 
 #. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__description
@@ -734,6 +746,17 @@ msgid "You can only move to the following stage: draft/confirmed/cancel/drop."
 msgstr ""
 "Vous ne pouvez déplacer que vers les étapes suivantes : brouillon / "
 "confirmé / annulé / abandonné."
+
+#. module: business_requirement
+#. odoo-python
+#: code:addons/business_requirement/models/business.py:0
+msgid "You have been added as a reviewer of %s"
+msgstr ""
+
+#. module: business_requirement
+#: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
+msgid "You have been added as a reviewer of the"
+msgstr ""
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_error
