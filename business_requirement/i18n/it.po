@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-10-22 16:46+0000\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
@@ -22,6 +22,8 @@ msgid ""
 ",\n"
 "            <br/><br/>"
 msgstr ""
+",\n"
+"            <br/><br/>"
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_page
@@ -291,7 +293,7 @@ msgstr "Data"
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
 msgid "Dear"
-msgstr ""
+msgstr "Gentile"
 
 #. module: business_requirement
 #: model:ir.model.fields,field_description:business_requirement.field_business_requirement__description
@@ -741,12 +743,12 @@ msgstr "Si può muovere solo allo stato seguente: bozza/confermata/rilascia."
 #. odoo-python
 #: code:addons/business_requirement/models/business.py:0
 msgid "You have been added as a reviewer of %s"
-msgstr ""
+msgstr "Sei stato aggiunto come revisore di %s"
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.message_reviewer_assigned
 msgid "You have been added as a reviewer of the"
-msgstr ""
+msgstr "Sei stato aggiunto come revisore di"
 
 #. module: business_requirement
 #: model_terms:ir.ui.view,arch_db:business_requirement.portal_br_error
