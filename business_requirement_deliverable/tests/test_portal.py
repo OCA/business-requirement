@@ -29,3 +29,10 @@ class BusinessRequirementDeliverablePortal(odoo.tests.HttpCase):
         self.start_tour(
             "/", "business_requirement_deliverable_portal_tour", login="portal"
         )
+
+    def test_portal_search_label(self):
+        self.authenticate("portal", "portal")
+        page = self.url_open("/my/brd")
+        self.assertEqual(page.status_code, 200)
+        # The search options are plain text, the portal escapes their labels
+        self.assertIn("Search in Content", page.text)

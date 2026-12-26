@@ -105,16 +105,16 @@
         <field name="arch" type="xml">
             <xpath expr='//list/field[@name="priority"]' position='after'>
                 <field
-                    name="currency_id"
-                    invisible="1"
+                    name="company_currency_id"
+                    column_invisible="1"
                     groups="business_requirement_deliverable.group_business_requirement_estimation"
                 />
-                <!-- currency_id is required by the monetary widget on total_revenue -->
+                <!-- company_currency_id is required by the monetary widget on total_revenue -->
                 <field
                     name="total_revenue"
                     sum="Total revenue"
                     widget='monetary'
-                    options="{'currency_field': 'currency_id'}"
+                    options="{'currency_field': 'company_currency_id'}"
                     groups="business_requirement_deliverable.group_business_requirement_estimation"
                 />
             </xpath>
@@ -144,7 +144,7 @@
                 />
                 <field
                     name="currency_id"
-                    invisible="1"
+                    column_invisible="1"
                     groups="business_requirement_deliverable.group_business_requirement_estimation"
                 />
                 <!-- currency_id is required by the monetary widget on price_total -->
@@ -242,10 +242,10 @@
                         </group>
                     </group>
                     <group name="user_case" string="User Case">
-                        <field name="user_case" nolabel="1" />
+                        <field name="user_case" nolabel="1" colspan="2" />
                     </group>
                     <group name="proposed_solution" string="Proposed Solution">
-                        <field name="proposed_solution" nolabel="1" />
+                        <field name="proposed_solution" nolabel="1" colspan="2" />
                     </group>
                 </sheet>
                 <chatter />

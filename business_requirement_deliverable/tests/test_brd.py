@@ -103,12 +103,32 @@ class BusinessRequirementDeliverableTest(BusinessRequirementTestBase):
         )
 
     def test_get_cost_total(self):
-        total = self.br.partner_id.property_product_pricelist.currency_id._convert(
-            4800.0,
-            self.br.company_id.currency_id,
-            self.br.company_id,
-            self.br.confirmation_date or fields.Datetime.today(),
+        # Without pricelist the deliverables are in the company currency
+        self.assertFalse(self.br.pricelist_id)
+        self.assertEqual(self.br.total_revenue, 4800.0)
+        self.assertEqual(self.br.company_currency_id, self.br.company_id.currency_id)
+
+    def test_get_cost_total_pricelist_currency(self):
+        company = self.br.company_id
+        pricelist_hkd = self.env.ref("business_requirement_deliverable.brpricelist0")
+        currency_hkd = pricelist_hkd.currency_id
+        self.assertNotEqual(currency_hkd, company.currency_id)
+        self.env["res.currency.rate"].create(
+            {
+                "name": fields.Date.today(),
+                "rate": 10.0,
+                "currency_id": currency_hkd.id,
+                "company_id": company.id,
+            }
         )
+        # The deliverables are priced with the requirement pricelist, so the
+        # total is converted from its currency, whatever the default pricelist
+        # of the customer is
+        self.br.pricelist_id = pricelist_hkd
+        total = currency_hkd._convert(
+            4800.0, company.currency_id, company, fields.Date.today()
+        )
+        self.assertNotEqual(total, 4800.0)
         self.assertEqual(self.br.total_revenue, total)
 
     def test_compute_price_total(self):
